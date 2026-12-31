@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "@fontsource-variable/gabarito";
+
+/* 木兰 means magnolia: petal pinks, bark plum, the shop's red, and tea amber. */
+@theme {
+  --font-sans: "Gabarito Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --color-brand: #c8102e;
+  --color-brand-deep: #9c0a22;
+  --color-plum: #35101d;
+  --color-bark: #76515d;
+  --color-petal: #fbeef0;
+  --color-blush: #f5d3d9;
+  --color-amber: #f2b13c;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  body { background: var(--color-blush); color: var(--color-plum); font-family: var(--font-sans); }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 2px; }
+}
+
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+dialog.sheet { transition: translate .28s cubic-bezier(.2,.8,.2,1); translate: 0 0; }
+@starting-style { dialog.sheet[open] { translate: 0 100%; } }
+dialog.sheet::backdrop { background: rgb(53 16 29 / .55); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
