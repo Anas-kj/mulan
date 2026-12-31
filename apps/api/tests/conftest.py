@@ -21,6 +21,7 @@ get_settings.cache_clear()
 
 from app.db import Base, get_engine  # noqa: E402
 from app.main import app  # noqa: E402
+from tests.helpers import make_shop  # noqa: E402
 
 
 @pytest.fixture(scope="session")
@@ -61,3 +62,13 @@ def db(database):
 def client(database):
     with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture
+def shop_a(client, db):
+    return make_shop(client, db, "shop-a")
+
+
+@pytest.fixture
+def shop_b(client, db):
+    return make_shop(client, db, "shop-b")

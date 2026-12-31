@@ -2,10 +2,11 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError
 
-from app.routers import auth
+from app.routers import auth, shops, staff
 
 app = FastAPI(title="Ordering platform API")
-app.include_router(auth.router)
+for module in (auth, shops, staff):
+    app.include_router(module.router)
 
 # restrict, foreign key, unique. Anything else is a bug and should surface as a 500.
 _CONFLICTS = {"23001", "23503", "23505"}
