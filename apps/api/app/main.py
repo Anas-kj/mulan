@@ -1,3 +1,19 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
+
+from app.routers import auth
 
 app = FastAPI(title="Ordering platform API")
+app.include_router(auth.router)
+
+# restrict, foreign key, unique. Anything else is a bug and should surface as a 500.
+_CONFLICTS = {"23001", "23503", "23505"}
+
+
+@app.exception_handler(IntegrityError)
+def on_integrity_error(request: Request, exc: IntegrityError) -> JSONResponse:
+    """Safety net for races: endpoints check first and give a clearer message when they can."""
+    if getattr(exc.orig, "sqlstate", None) in _CONFLICTS:
+        return JSONResponse({"detail": "This conflicts with existing data"}, status_code=409)
+    raise exc
