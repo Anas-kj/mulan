@@ -31,7 +31,7 @@ First time:
 
 Run: `.venv/bin/uvicorn app.main:app --reload` (docs at http://127.0.0.1:8000/docs)
 
-Test: `.venv/bin/pytest` (needs Postgres running; wipes only the `_test` database)
+Test: `.venv/bin/pytest -n 4` (needs Postgres running; each worker wipes only its own `_test` database). Without `-n 4` it runs one test at a time.
 
 Migrate: `.venv/bin/alembic upgrade head`
 New migration: `.venv/bin/alembic revision --autogenerate -m "what changed"`, then read it before committing.

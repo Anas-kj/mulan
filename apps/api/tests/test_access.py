@@ -37,6 +37,40 @@ ROUTES = [
     ("PUT", "/shops/{shop_id}/branches/{branch_id}/opening-hours",
      lambda i: {"mon": [{"open": "09:00", "close": "17:00"}]}, MANAGE),
     ("PUT", "/shops/{shop_id}/branches/{branch_id}/orders-paused", lambda i: {"orders_paused": True}, MANAGE),
+    ("GET", "/shops/{shop_id}/categories", nothing, ALL),
+    ("POST", "/shops/{shop_id}/categories", lambda i: {"name": "New"}, MANAGE),
+    ("PUT", "/shops/{shop_id}/categories/order", lambda i: {"ids": [i["category_id"]]}, MANAGE),
+    ("GET", "/shops/{shop_id}/categories/{category_id}", nothing, ALL),
+    ("PATCH", "/shops/{shop_id}/categories/{category_id}", lambda i: {"name": "Changed"}, MANAGE),
+    ("DELETE", "/shops/{shop_id}/categories/{category_id}", nothing, MANAGE),
+    ("PUT", "/shops/{shop_id}/categories/{category_id}/products/order",
+     lambda i: {"ids": [i["product_id"]]}, MANAGE),
+    ("GET", "/shops/{shop_id}/products", nothing, ALL),
+    ("POST", "/shops/{shop_id}/products",
+     lambda i: {"category_id": i["category_id"], "name": "New", "base_price_sen": 500}, MANAGE),
+    ("GET", "/shops/{shop_id}/products/{product_id}", nothing, ALL),
+    ("PATCH", "/shops/{shop_id}/products/{product_id}", lambda i: {"base_price_sen": 1}, MANAGE),
+    ("DELETE", "/shops/{shop_id}/products/{product_id}", nothing, MANAGE),
+    ("PUT", "/shops/{shop_id}/products/{product_id}/option-groups",
+     lambda i: {"option_group_ids": [i["group_id"]]}, MANAGE),
+    ("GET", "/shops/{shop_id}/option-groups", nothing, ALL),
+    ("POST", "/shops/{shop_id}/option-groups",
+     lambda i: {"name": "New", "min_select": 1, "max_select": 1, "options": [{"name": "A"}]}, MANAGE),
+    ("PUT", "/shops/{shop_id}/option-groups/order", lambda i: {"ids": [i["group_id"]]}, MANAGE),
+    ("GET", "/shops/{shop_id}/option-groups/{group_id}", nothing, ALL),
+    ("PATCH", "/shops/{shop_id}/option-groups/{group_id}", lambda i: {"max_select": 1}, MANAGE),
+    ("DELETE", "/shops/{shop_id}/option-groups/{group_id}", nothing, MANAGE),
+    ("POST", "/shops/{shop_id}/option-groups/{group_id}/options", lambda i: {"name": "New"}, MANAGE),
+    ("PUT", "/shops/{shop_id}/option-groups/{group_id}/options/order",
+     lambda i: {"ids": [i["other_option_id"], i["option_id"]]}, MANAGE),
+    ("PATCH", "/shops/{shop_id}/option-groups/{group_id}/options/{option_id}",
+     lambda i: {"price_delta_sen": 1}, MANAGE),
+    ("DELETE", "/shops/{shop_id}/option-groups/{group_id}/options/{option_id}", nothing, MANAGE),
+    ("GET", "/shops/{shop_id}/branches/{branch_id}/products", nothing, ALL),
+    ("PUT", "/shops/{shop_id}/branches/{branch_id}/products/{product_id}/price",
+     lambda i: {"price_override_sen": 1}, MANAGE),
+    ("PUT", "/shops/{shop_id}/branches/{branch_id}/products/{product_id}/sold-out",
+     lambda i: {"sold_out": True}, ALL),
 ]
 IDS = [f"{method} {path}" for method, path, *_ in ROUTES]
 every_route = pytest.mark.parametrize("method, path, body, roles", ROUTES, ids=IDS)
@@ -100,6 +134,8 @@ def test_anonymous_gets_401(client, shop_a, method, path, body, roles):
 @every_route
 @pytest.mark.parametrize("role", sorted(ALL))
 def test_role_permissions(db, shop_a, method, path, body, roles, role):
+    if (method, path) == ("DELETE", "/shops/{shop_id}/categories/{category_id}"):
+        shop_a.ids["category_id"] = shop_a.owner.ok("POST", f"{shop_a.base}/categories", {"name": "Empty"})["id"]
     before = snapshot(db, shop_a.ids["shop_id"])
     response = getattr(shop_a, role)(method, path.format(**shop_a.ids), body(shop_a.ids))
     if role in roles:
@@ -107,3 +143,40 @@ def test_role_permissions(db, shop_a, method, path, body, roles, role):
     else:
         assert response.status_code == 403, response.text
         assert snapshot(db, shop_a.ids["shop_id"]) == before
+
+
+# Ids can also be smuggled in through the body.
+BODY_IDS = {
+    "create product in category": (
+        "POST", "/products", lambda a, b: {"category_id": a["category_id"], "name": "X", "base_price_sen": 1}),
+    "move product to category": ("PATCH", "/products/{product_id}", lambda a, b: {"category_id": a["category_id"]}),
+    "attach option group": (
+        "PUT", "/products/{product_id}/option-groups", lambda a, b: {"option_group_ids": [b["group_id"], a["group_id"]]}),
+    "reorder categories": ("PUT", "/categories/order", lambda a, b: {"ids": [b["category_id"], a["category_id"]]}),
+    "reorder products": (
+        "PUT", "/categories/{category_id}/products/order", lambda a, b: {"ids": [b["product_id"], a["product_id"]]}),
+    "reorder option groups": ("PUT", "/option-groups/order", lambda a, b: {"ids": [b["group_id"], a["group_id"]]}),
+    "reorder options": (
+        "PUT", "/option-groups/{group_id}/options/order", lambda a, b: {"ids": [b["option_id"], a["option_id"]]}),
+}
+
+
+@pytest.mark.parametrize("method, path, body", BODY_IDS.values(), ids=BODY_IDS.keys())
+def test_another_shops_id_in_the_body_gets_404(db, shop_a, shop_b, method, path, body):
+    a, b = shop_a.ids["shop_id"], shop_b.ids["shop_id"]
+    before = snapshot(db, a), snapshot(db, b)
+    url = shop_b.base + path.format(**shop_b.ids)
+    assert shop_b.owner(method, url, body(shop_a.ids, shop_b.ids)).status_code == 404
+    assert (snapshot(db, a), snapshot(db, b)) == before
+
+
+def test_shop_id_in_the_body_is_rejected(shop_a, shop_b):
+    body = {"name": "X", "shop_id": shop_a.ids["shop_id"]}
+    assert shop_b.owner("POST", f"{shop_b.base}/categories", body).status_code == 422
+
+
+def test_lists_only_show_own_shop(shop_a, shop_b):
+    for path in ("staff", "branches", "categories", "products", "option-groups"):
+        a = {row["id"] for row in shop_a.owner.ok("GET", f"{shop_a.base}/{path}")}
+        b = {row["id"] for row in shop_b.owner.ok("GET", f"{shop_b.base}/{path}")}
+        assert a and b and not a & b

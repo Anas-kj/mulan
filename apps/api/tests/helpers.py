@@ -53,4 +53,16 @@ def make_shop(client, db, slug):
         db.commit()
         kit.ids["member_id"] = str(membership.id)  # ends as the cashier
     kit.ids["branch_id"] = owner.ok("POST", f"{kit.base}/branches", {"name": "Main"})["id"]
+    category = owner.ok("POST", f"{kit.base}/categories", {"name": "Food"})
+    product = owner.ok("POST", f"{kit.base}/products", {
+        "category_id": category["id"], "name": "Dish", "base_price_sen": 1000,
+    })
+    group = owner.ok("POST", f"{kit.base}/option-groups", {
+        "name": "Extras", "min_select": 0, "max_select": 2,
+        "options": [{"name": "Egg", "price_delta_sen": 150}, {"name": "Own cup", "price_delta_sen": -50}],
+    })
+    kit.ids |= {
+        "category_id": category["id"], "product_id": product["id"], "group_id": group["id"],
+        "option_id": group["options"][0]["id"], "other_option_id": group["options"][1]["id"],
+    }
     return kit

@@ -15,6 +15,12 @@ _test_url = get_settings().test_database_url
 if not _test_url or not (make_url(_test_url).database or "").endswith("_test"):
     raise RuntimeError("Set TEST_DATABASE_URL to a database whose name ends in _test: tests wipe it")
 
+# Parallel workers (pytest -n 4) each get their own database.
+if _worker := os.environ.get("PYTEST_XDIST_WORKER"):
+    _parsed = make_url(_test_url)
+    _name = _parsed.database.removesuffix("_test") + f"_{_worker}_test"
+    _test_url = _parsed.set(database=_name).render_as_string(hide_password=False)
+
 # From here on, everything (app and Alembic) talks to the test database.
 os.environ["DATABASE_URL"] = _test_url
 get_settings.cache_clear()
