@@ -29,6 +29,14 @@ ROUTES = [
     ("POST", "/shops/{shop_id}/staff", lambda i: {"email": "spare@example.com", "role": "cashier"}, OWNER),
     ("PATCH", "/shops/{shop_id}/staff/{member_id}", lambda i: {"role": "manager"}, OWNER),
     ("DELETE", "/shops/{shop_id}/staff/{member_id}", nothing, OWNER),
+    ("GET", "/shops/{shop_id}/branches", nothing, ALL),
+    ("POST", "/shops/{shop_id}/branches", lambda i: {"name": "New"}, MANAGE),
+    ("GET", "/shops/{shop_id}/branches/{branch_id}", nothing, ALL),
+    ("PATCH", "/shops/{shop_id}/branches/{branch_id}", lambda i: {"name": "Changed"}, MANAGE),
+    ("DELETE", "/shops/{shop_id}/branches/{branch_id}", nothing, MANAGE),
+    ("PUT", "/shops/{shop_id}/branches/{branch_id}/opening-hours",
+     lambda i: {"mon": [{"open": "09:00", "close": "17:00"}]}, MANAGE),
+    ("PUT", "/shops/{shop_id}/branches/{branch_id}/orders-paused", lambda i: {"orders_paused": True}, MANAGE),
 ]
 IDS = [f"{method} {path}" for method, path, *_ in ROUTES]
 every_route = pytest.mark.parametrize("method, path, body, roles", ROUTES, ids=IDS)

@@ -5,8 +5,9 @@ from datetime import datetime
 from typing import Annotated, Literal
 from zoneinfo import available_timezones
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, StringConstraints
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, StringConstraints, model_validator
 
+from app.hours import has_overlap
 from app.models import Role
 
 
@@ -152,3 +153,85 @@ class StaffOut(Out):
     name: str
     email: str
     role: Role
+
+
+# --- Branches ---
+
+
+class Period(In):
+    open: Annotated[str, Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$", examples=["11:30"])]
+    close: Annotated[str, Field(pattern=r"^(([01]\d|2[0-3]):[0-5]\d|24:00)$", examples=["23:30"])]
+
+    @model_validator(mode="after")
+    def _not_empty(self):
+        if self.open == self.close:
+            raise ValueError("open and close must differ; for a full day use 00:00 to 24:00")
+        return self
+
+
+Periods = Annotated[list[Period], Field(max_length=6)]
+
+
+class OpeningHours(In):
+    """Shop-local times. A close earlier than the open runs past midnight. No periods means closed."""
+
+    mon: Periods = []
+    tue: Periods = []
+    wed: Periods = []
+    thu: Periods = []
+    fri: Periods = []
+    sat: Periods = []
+    sun: Periods = []
+
+    @model_validator(mode="after")
+    def _no_overlap(self):
+        if has_overlap(self.model_dump()):
+            raise ValueError("opening periods must not overlap")
+        return self
+
+
+Latitude = Annotated[float, Field(ge=-90, le=90, allow_inf_nan=False)]
+Longitude = Annotated[float, Field(ge=-180, le=180, allow_inf_nan=False)]
+
+
+class BranchCreate(In):
+    name: Name
+    address: text(500, min_length=0) = ""
+    latitude: Latitude | None = None
+    longitude: Longitude | None = None
+    opening_hours: OpeningHours = OpeningHours()
+
+    @model_validator(mode="after")
+    def _both_coordinates(self):
+        if (self.latitude is None) != (self.longitude is None):
+            raise ValueError("give both latitude and longitude, or neither")
+        return self
+
+
+class BranchUpdate(In):
+    name: Name = None
+    address: text(500, min_length=0) = None
+    latitude: Latitude | None = None
+    longitude: Longitude | None = None
+
+    @model_validator(mode="after")
+    def _both_coordinates(self):
+        if ("latitude" in self.model_fields_set) != ("longitude" in self.model_fields_set) or (
+            (self.latitude is None) != (self.longitude is None)
+        ):
+            raise ValueError("change latitude and longitude together")
+        return self
+
+
+class OrdersPausedIn(In):
+    orders_paused: Annotated[bool, Field(strict=True)]
+
+
+class BranchOut(Out):
+    id: uuid.UUID
+    name: str
+    address: str
+    latitude: float | None
+    longitude: float | None
+    opening_hours: OpeningHours
+    orders_paused: bool

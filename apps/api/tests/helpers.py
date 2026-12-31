@@ -52,4 +52,5 @@ def make_shop(client, db, slug):
         db.add(membership)
         db.commit()
         kit.ids["member_id"] = str(membership.id)  # ends as the cashier
+    kit.ids["branch_id"] = owner.ok("POST", f"{kit.base}/branches", {"name": "Main"})["id"]
     return kit
