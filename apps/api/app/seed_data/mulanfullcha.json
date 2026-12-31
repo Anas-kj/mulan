@@ -1,0 +1,426 @@
+{
+  "shop": {
+    "name": "Mulanfullcha",
+    "slug": "mulanfullcha",
+    "brand_color": "#c8102e"
+  },
+  "owner": {
+    "name": "Mulanfullcha Owner",
+    "email": "owner@mulanfullcha.example.com"
+  },
+  "branches": [
+    {
+      "name": "Bell Avenue",
+      "address": "Sunsuria City, Kota Warisan, 43900 Sepang",
+      "opening_hours": {
+        "mon": [
+          {
+            "open": "11:30",
+            "close": "23:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "11:30",
+            "close": "23:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "11:30",
+            "close": "23:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "11:30",
+            "close": "23:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "11:30",
+            "close": "23:30"
+          }
+        ],
+        "sat": [
+          {
+            "open": "11:30",
+            "close": "23:30"
+          }
+        ],
+        "sun": [
+          {
+            "open": "11:30",
+            "close": "23:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Genting Highlands",
+      "address": "Coming soon",
+      "opening_hours": {}
+    },
+    {
+      "name": "Genting Highlands 2",
+      "address": "Coming soon",
+      "opening_hours": {}
+    }
+  ],
+  "option_groups": [
+    {
+      "key": "temp",
+      "name": "Temperature",
+      "min_select": 1,
+      "max_select": 1,
+      "options": [
+        {
+          "name": "Iced",
+          "price_delta_sen": 0
+        },
+        {
+          "name": "Hot",
+          "price_delta_sen": 0
+        }
+      ]
+    },
+    {
+      "key": "sugar",
+      "name": "Sweetness",
+      "min_select": 1,
+      "max_select": 1,
+      "options": [
+        {
+          "name": "Regular sweet",
+          "price_delta_sen": 0
+        },
+        {
+          "name": "Less sweet",
+          "price_delta_sen": 0
+        },
+        {
+          "name": "Slight sweet",
+          "price_delta_sen": 0
+        },
+        {
+          "name": "No sugar",
+          "price_delta_sen": 0
+        }
+      ]
+    },
+    {
+      "key": "side",
+      "name": "Add a side",
+      "min_select": 1,
+      "max_select": 1,
+      "options": [
+        {
+          "name": "No side",
+          "price_delta_sen": 0
+        },
+        {
+          "name": "With rice",
+          "price_delta_sen": 280
+        },
+        {
+          "name": "With noodles",
+          "price_delta_sen": 280
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "name": "Wellness Tea",
+      "products": [
+        {
+          "name": "Better With You",
+          "description": "Bright citrus and honey over tea",
+          "base_price_sen": 1180,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        },
+        {
+          "name": "Smooth Sailing",
+          "description": "Gentle, rounded and warming",
+          "base_price_sen": 1180,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        },
+        {
+          "name": "Sweet Dreams",
+          "description": "A mellow red cup for the evening",
+          "base_price_sen": 1180,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        },
+        {
+          "name": "All Things Good",
+          "description": "The full house blend",
+          "base_price_sen": 1280,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Milk Tea",
+      "products": [
+        {
+          "name": "Oolong Peach Milk Tea",
+          "description": "Roasted oolong with a soft peach finish",
+          "base_price_sen": 1190,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        },
+        {
+          "name": "Jasmine Milk Tea",
+          "description": "Fragrant jasmine and creamy milk",
+          "base_price_sen": 1290,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        },
+        {
+          "name": "Osmanthus & Cassia Milk Tea",
+          "description": "Golden blossom, warm spice",
+          "base_price_sen": 1290,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fruit Tea",
+      "products": [
+        {
+          "name": "Orange Fruit Tea",
+          "description": "Sunny orange, lightly tangy",
+          "base_price_sen": 1390,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        },
+        {
+          "name": "Peach Fruit Tea",
+          "description": "Juicy peach over fragrant tea",
+          "base_price_sen": 1390,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        },
+        {
+          "name": "Pineapple Passion Fruit Tea",
+          "description": "Tropical, sharp and sweet",
+          "base_price_sen": 1390,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Herbal Tea",
+      "products": [
+        {
+          "name": "Snow Pear & Fig Tea",
+          "description": "Glehnia root, snow pear and fig",
+          "base_price_sen": 890,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        },
+        {
+          "name": "Luo Han Guo Pear Tea",
+          "description": "Monk fruit and sweet pear",
+          "base_price_sen": 890,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        },
+        {
+          "name": "Mulberry Black Goji Tea",
+          "description": "Deep berry colour, gently tangy",
+          "base_price_sen": 890,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Coffee",
+      "products": [
+        {
+          "name": "Americano",
+          "description": "Clean, roasted, hot or iced",
+          "base_price_sen": 890,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        },
+        {
+          "name": "Jasmine Latte",
+          "description": "Espresso, milk and jasmine",
+          "base_price_sen": 1490,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        },
+        {
+          "name": "Osmanthus Latte",
+          "description": "Espresso, milk and osmanthus",
+          "base_price_sen": 1490,
+          "option_groups": [
+            "temp",
+            "sugar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Noodles",
+      "products": [
+        {
+          "name": "Fish Are Meant to Be",
+          "description": "Sour, spicy sardine broth",
+          "base_price_sen": 980
+        },
+        {
+          "name": "Thai Love You",
+          "description": "Tangy, mildly spicy Thai style",
+          "base_price_sen": 980
+        },
+        {
+          "name": "Mee You Again",
+          "description": "Savoury Ipoh-style broth",
+          "base_price_sen": 1480
+        },
+        {
+          "name": "Prawn to Meet You Again",
+          "description": "Rich prawn broth",
+          "base_price_sen": 1480
+        }
+      ]
+    },
+    {
+      "name": "Main Dish",
+      "products": [
+        {
+          "name": "Ayam Kicap",
+          "description": "Chicken braised in savoury soy",
+          "base_price_sen": 880,
+          "option_groups": [
+            "side"
+          ]
+        },
+        {
+          "name": "Ayam Cendawan",
+          "description": "Chicken in mushroom sauce",
+          "base_price_sen": 980,
+          "option_groups": [
+            "side"
+          ]
+        },
+        {
+          "name": "Kari Ayam",
+          "description": "Chicken in fragrant curry",
+          "base_price_sen": 1080,
+          "option_groups": [
+            "side"
+          ]
+        },
+        {
+          "name": "Rendang Ayam",
+          "description": "Slow-cooked with coconut and lemongrass",
+          "base_price_sen": 1080,
+          "option_groups": [
+            "side"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sticky Rice",
+      "products": [
+        {
+          "name": "Berry No Worries",
+          "description": "Strawberry sticky rice",
+          "base_price_sen": 1480,
+          "sold_out_at": [
+            "Bell Avenue",
+            "Genting Highlands",
+            "Genting Highlands 2"
+          ]
+        },
+        {
+          "name": "Mango Chill Moment",
+          "description": "Ripe mango sticky rice",
+          "base_price_sen": 1480
+        },
+        {
+          "name": "Purplely Yours",
+          "description": "Mulberry and blueberry sticky rice",
+          "base_price_sen": 1480
+        }
+      ]
+    },
+    {
+      "name": "Rice & Sides",
+      "products": [
+        {
+          "name": "Nasi",
+          "description": "Steamed white rice",
+          "base_price_sen": 580
+        },
+        {
+          "name": "Pulut Kuning",
+          "description": "Turmeric glutinous rice",
+          "base_price_sen": 580
+        },
+        {
+          "name": "Nasi Lemak",
+          "description": "Coconut rice, a local classic",
+          "base_price_sen": 580,
+          "sold_out_at": [
+            "Bell Avenue",
+            "Genting Highlands",
+            "Genting Highlands 2"
+          ]
+        },
+        {
+          "name": "Mee Sungai Lembing",
+          "description": "Plain springy noodles",
+          "base_price_sen": 480,
+          "sold_out_at": [
+            "Bell Avenue",
+            "Genting Highlands",
+            "Genting Highlands 2"
+          ]
+        }
+      ]
+    }
+  ]
+}

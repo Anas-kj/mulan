@@ -1,0 +1,266 @@
+{
+  "shop": {
+    "name": "Kopi Lorong Senja",
+    "slug": "kopi-lorong-senja",
+    "brand_color": "#1f5c4d"
+  },
+  "owner": {
+    "name": "Kopi Lorong Senja Owner",
+    "email": "owner@kopi-lorong-senja.example.com"
+  },
+  "branches": [
+    {
+      "name": "Lorong Senja",
+      "address": "12 Lorong Senja, George Town, Penang",
+      "latitude": 5.4164,
+      "longitude": 100.3327,
+      "opening_hours": {
+        "tue": [
+          {
+            "open": "07:30",
+            "close": "14:30"
+          },
+          {
+            "open": "18:00",
+            "close": "22:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "07:30",
+            "close": "14:30"
+          },
+          {
+            "open": "18:00",
+            "close": "22:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "07:30",
+            "close": "14:30"
+          },
+          {
+            "open": "18:00",
+            "close": "22:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "07:30",
+            "close": "14:30"
+          },
+          {
+            "open": "18:00",
+            "close": "01:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "08:00",
+            "close": "01:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "08:00",
+            "close": "15:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Airport Kiosk",
+      "address": "Departure Hall, Bayan Lepas, Penang",
+      "opening_hours": {
+        "mon": [
+          {
+            "open": "00:00",
+            "close": "24:00"
+          }
+        ],
+        "tue": [
+          {
+            "open": "00:00",
+            "close": "24:00"
+          }
+        ],
+        "wed": [
+          {
+            "open": "00:00",
+            "close": "24:00"
+          }
+        ],
+        "thu": [
+          {
+            "open": "00:00",
+            "close": "24:00"
+          }
+        ],
+        "fri": [
+          {
+            "open": "00:00",
+            "close": "24:00"
+          }
+        ],
+        "sat": [
+          {
+            "open": "00:00",
+            "close": "24:00"
+          }
+        ],
+        "sun": [
+          {
+            "open": "00:00",
+            "close": "24:00"
+          }
+        ]
+      }
+    }
+  ],
+  "option_groups": [
+    {
+      "key": "size",
+      "name": "Cup size",
+      "min_select": 1,
+      "max_select": 1,
+      "options": [
+        {
+          "name": "Small"
+        },
+        {
+          "name": "Regular",
+          "price_delta_sen": 150
+        },
+        {
+          "name": "Large",
+          "price_delta_sen": 300
+        }
+      ]
+    },
+    {
+      "key": "coffee-extras",
+      "name": "Coffee extras",
+      "min_select": 0,
+      "max_select": 3,
+      "options": [
+        {
+          "name": "Extra shot",
+          "price_delta_sen": 250
+        },
+        {
+          "name": "Oat milk",
+          "price_delta_sen": 200
+        },
+        {
+          "name": "Gula Melaka",
+          "price_delta_sen": 100
+        },
+        {
+          "name": "Bring your own cup",
+          "price_delta_sen": -100
+        }
+      ]
+    },
+    {
+      "key": "spreads",
+      "name": "Pick two spreads",
+      "min_select": 2,
+      "max_select": 2,
+      "options": [
+        {
+          "name": "Kaya"
+        },
+        {
+          "name": "Butter"
+        },
+        {
+          "name": "Peanut"
+        },
+        {
+          "name": "Cheese",
+          "price_delta_sen": 120
+        }
+      ]
+    },
+    {
+      "key": "egg",
+      "name": "Eggs",
+      "min_select": 0,
+      "max_select": 1,
+      "options": [
+        {
+          "name": "Half-boiled",
+          "price_delta_sen": 180
+        },
+        {
+          "name": "Fried",
+          "price_delta_sen": 200
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "name": "Kopi",
+      "products": [
+        {
+          "name": "Kopi O",
+          "description": "Black coffee with sugar",
+          "base_price_sen": 320,
+          "option_groups": [
+            "size",
+            "coffee-extras"
+          ],
+          "branch_prices": {
+            "Airport Kiosk": 520
+          }
+        },
+        {
+          "name": "Kopi Susu Senja",
+          "description": "House coffee with condensed milk",
+          "base_price_sen": 480,
+          "option_groups": [
+            "size",
+            "coffee-extras"
+          ],
+          "branch_prices": {
+            "Airport Kiosk": 690
+          }
+        }
+      ]
+    },
+    {
+      "name": "Toast",
+      "products": [
+        {
+          "name": "Roti Bakar",
+          "description": "Charcoal-toasted bread",
+          "base_price_sen": 450,
+          "option_groups": [
+            "spreads",
+            "egg"
+          ]
+        },
+        {
+          "name": "Roti Telur Goyang",
+          "description": "Toast with two soft eggs",
+          "base_price_sen": 690,
+          "sold_out_at": [
+            "Airport Kiosk"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Take Home",
+      "products": [
+        {
+          "name": "Kaya Jar 200g",
+          "description": "Made in small batches",
+          "base_price_sen": 1500
+        }
+      ]
+    }
+  ]
+}
